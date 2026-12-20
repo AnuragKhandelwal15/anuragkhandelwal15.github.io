@@ -639,8 +639,11 @@ export const profile = {
     }
   ],
   "regions": [
-    "Australia",
+    "Australia (Brisbane)",
     "New Zealand",
-    "United States"
+    "United States (New York)",
+    "United Kingdom",
+    "Germany",
+    "and more"
   ]
 };
