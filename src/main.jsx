@@ -1,6 +1,6 @@
-import React, {useEffect,useState} from 'react';
+import React, {useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import { ArrowUpRight, ArrowRight, ArrowDown, Moon, Sun, Menu, X, Github, Linkedin, Mail, Users, Layers3, Target, Globe2, Award, ChevronDown, Check, Copy, FileText, Download, BriefcaseBusiness, Code2, MapPin } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, ArrowDown, Moon, Sun, Menu, X, Github, Linkedin, Mail, Users, Layers3, Target, Globe2, Award, Maximize2, ChevronDown, Check, Copy, FileText, Download, BriefcaseBusiness, Code2, MapPin } from 'lucide-react';
 import {motion, useReducedMotion} from 'framer-motion';
 import {profile as p} from './profile';
 import './styles.css';
@@ -12,7 +12,35 @@ const social=[{label:'LinkedIn',url:p.linkedin,icon:Linkedin},{label:'GitHub',ur
 function External({href,children,className='',...props}){return <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...props}>{children}</a>}
 function Reveal({children,className=''}) {const reduced=useReducedMotion();return <motion.div className={className} initial={reduced?false:{opacity:0,y:15}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:0.1}} transition={{duration:0.45}}>{children}</motion.div>}
 function Heading({label,title,description}){return <div className="section-heading"><p className="eyebrow">{label}</p><h2>{title}</h2>{description&&<p className="muted">{description}</p>}</div>}
-function Credential({c}){const isPdf=c.file?.endsWith('.pdf');return <article className="surface credential-card">{c.file&&!isPdf?<a className="credential-image" href={asset(c.file)} download={c.file.split('/').pop()} aria-label={'Download '+c.title}><img loading="lazy" src={asset(c.file)} alt={c.title+' certificate'}/></a>:<div className="credential-symbol"><Award size={36}/></div>}<div className="credential-body"><p className="eyebrow">{[c.kind,c.year].filter(Boolean).join(' · ')}</p><h3>{c.title}</h3><p className="company">{c.issuer}</p><p>{c.description}</p>{c.file&&<a className="text-button" href={asset(c.file)} download={c.file.split('/').pop()}>Download certificate <Download size={15}/></a>}</div></article>}
+function Credential({c}) {
+  const viewer = useRef(null);
+  const image = c.file && !c.file.endsWith('.pdf') ? asset(c.file) : null;
+  return <article className="surface credential-card">
+    {image ? <>
+      <button type="button" className="credential-image" aria-label={'Enlarge '+c.title}
+        aria-haspopup="dialog" onClick={()=>viewer.current.showModal()}>
+        <img loading="lazy" src={image} alt={c.title+' certificate'}/>
+        <span className="enlarge-icon"><Maximize2 size={16}/></span>
+      </button>
+      <dialog ref={viewer} className="credential-viewer" aria-label={c.title}
+        onClick={event=>{if(event.target===event.currentTarget) viewer.current.close()}}>
+        <div>
+          <header>
+            <strong>{c.title}</strong>
+            <button type="button" aria-label="Close preview" onClick={()=>viewer.current.close()}><X size={22}/></button>
+          </header>
+          <img loading="lazy" src={image} alt={c.title+' certificate'}/>
+        </div>
+      </dialog>
+    </> : <div className="credential-symbol"><Award size={36}/></div>}
+    <div className="credential-body">
+      <p className="eyebrow">{[c.kind,c.year].filter(Boolean).join(' · ')}</p>
+      <h3>{c.title}</h3>
+      <p className="company">{c.issuer}</p>
+      <p>{c.description}</p>
+    </div>
+  </article>
+}
 function Resume(){return <article className="print-resume">
   <h1>{p.name}</h1><h2>{p.role} · Engineering Leadership</h2><p>{p.email} · India</p><p>{p.linkedin}</p><p>{p.github}</p>
   <h3>Professional summary</h3><p>{p.about}</p>

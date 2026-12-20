@@ -445,7 +445,7 @@ export const profile = {
       "year": "Sep 2025",
       "kind": "Certificate",
       "description": "Prompt engineering, AI-powered research, learning, content creation, analysis, problem-solving and automation.",
-      "file": "credentials/gen-ai.pdf"
+      "file": "credentials/gen-ai.png"
     },
     {
       "title": "Python using AI",
@@ -453,7 +453,7 @@ export const profile = {
       "year": "Aug 2025",
       "kind": "Workshop",
       "description": "Python and generative AI tools.",
-      "file": "credentials/python-ai.pdf"
+      "file": "credentials/python-ai.png"
     },
     {
       "title": "How to Approach System Design in MAANG",
@@ -485,7 +485,7 @@ export const profile = {
       "year": "Mar 2025",
       "kind": "Workshop",
       "description": "Applied AI tools.",
-      "file": "credentials/ai-tools.pdf"
+      "file": "credentials/ai-tools.png"
     },
     {
       "title": "AI for Engineers",
@@ -493,7 +493,7 @@ export const profile = {
       "year": "",
       "kind": "Certificate of completion",
       "description": "AI learning for engineering professionals.",
-      "file": "credentials/ai-engineers.pdf"
+      "file": "credentials/ai-engineers.png"
     },
     {
       "title": "Take Charge Of Your Time",
@@ -634,7 +634,7 @@ export const profile = {
     },
     {
       "name": "Felix Zimmermann",
-      "role": "Colleague",
+      "role": "Client",
       "text": "Recognizes accurate, meticulous work, quick problem-solving and the ability to handle demanding workloads."
     }
   ],
